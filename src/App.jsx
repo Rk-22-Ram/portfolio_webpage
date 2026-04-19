@@ -3,6 +3,7 @@ import './App.css'
 
 function App() {
   const [navOpen, setNavOpen] = useState(false)
+  const [typingDone, setTypingDone] = useState(false)
   const [showContacts, setShowContacts] = useState(false)
   const contactRef = useRef(null)
 
@@ -60,7 +61,10 @@ function App() {
           </div>
           <div className="hero-text">
             <p className="eyebrow"> </p>
-            <h1>Hello, I'm <span className="accent">Ram Kumar</span></h1>
+            <h1
+              className={typingDone ? 'typing-done' : ''}
+              onAnimationEnd={e => { if (e.animationName === 'typing') setTypingDone(true) }}
+            >Hello, I'm <span className="accent">Ram Kumar</span></h1>
             <p className="greeting">
               <b>Mechanical Engineer</b> with years of experience in mechanical design,
               analysis, simulation, and product development. Skilled in CAD modeling and FEA,
